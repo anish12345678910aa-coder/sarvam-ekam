@@ -1,0 +1,18 @@
+# Drift Lab
+
+> Drift Lab is a compact cognitive practice arcade with memory, attention, language, listening, and spatial exercises in English, Assamese, Bangla, and Hindi.
+
+## MCP server
+
+- Endpoint: `/mcp`
+- Transport: Streamable HTTP
+- Metadata: `/mcp.json`
+- Resources: app overview, game catalog, and safety guidance
+- Read-only tools: exercise discovery and short session recommendations
+- Prompt: goal-oriented cognitive practice session planning
+
+The MCP server is public and stateless. It intentionally excludes medication tasks, browser session state, and other user-specific data.
+
+## App boundaries
+
+Drift Lab supports general practice and does not diagnose, treat, or replace advice from a qualified clinician. Game performance must not be used to make medication or emergency-care decisions.

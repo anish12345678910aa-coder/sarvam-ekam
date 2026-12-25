@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Drift Lab is a playful cognitive arcade with word, number, symbol, listening, spatial, and Assamese vocabulary games."
+    />
+    <link rel="alternate" type="application/json" href="/mcp.json" title="Drift Lab MCP metadata" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Drift Lab AI-readable overview" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f1eee5'/%3E%3Ctext x='32' y='42' font-family='sans-serif' font-size='28' font-weight='700' fill='%2324302b' text-anchor='middle'%3ESE%3C/text%3E%3C/svg%3E"
+    />
+    <title>Drift Lab — Memory Arcade</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Meetei+Mayek:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="steps.css" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <header class="site-header">
+      <a class="brand" href="#/" aria-label="SARVAM home">
+        <img src="assets/sarvam-logo.png" alt="SARVAM" />
+      </a>
+      <div class="header-actions">
+        <button
+          class="ambient-toggle"
+          id="ambient-toggle"
+          type="button"
+          aria-label="Turn on 432 Hz alpha ambience"
+          aria-pressed="false"
+        >
+          <svg class="speaker-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 10v4h4l5 4V6L8 10H4Z"></path>
+            <path class="sound-wave" d="M16 9.2c.8.7 1.2 1.6 1.2 2.8s-.4 2.1-1.2 2.8"></path>
+            <path class="sound-wave" d="M18.5 6.8c1.4 1.4 2.1 3.1 2.1 5.2s-.7 3.8-2.1 5.2"></path>
+            <path class="mute-slash" d="m16 9 5 6"></path>
+          </svg>
+          <span class="ambient-label">432 Hz · α</span>
+        </button>
+        <div class="scoreboard" aria-label="Score summary">
+          <span class="score-stat"><span>Today</span><strong id="session-score">0</strong></span>
+          <span class="score-divider" aria-hidden="true"></span>
+          <span class="score-stat"><span>Total</span><strong id="cumulative-score">0</strong></span>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <div id="home-view">
+        <section class="intro" aria-labelledby="page-title">
+          <div class="intro-copy">
+            <p class="eyebrow">Small tests for a busy mind</p>
+            <h1 id="page-title">Hold the thought<br /><em>before it drifts.</em></h1>
+          </div>
+        </section>
+
+        <section class="progress-dashboard" aria-labelledby="progress-title">
+          <div class="badge-card" id="badge-card" data-tier="starter">
+            <div class="badge-emblem" id="badge-emblem" aria-hidden="true">◇</div>
+            <div class="badge-copy">
+              <p class="eyebrow">Your level</p>
+              <h2 id="progress-title"><span id="badge-tier">Starter</span> · <span id="badge-title">Mind in Motion</span></h2>
+              <p id="badge-caption">Every remembered detail moves you forward.</p>
+              <div class="level-track" aria-label="Progress to next badge">
+                <span id="level-progress"></span>
+              </div>
+              <p class="level-next" id="level-next">25 points to Bronze</p>
+            </div>
+          </div>
+          <div class="score-ledger">
+            <div class="score-ledger-heading">
+              <div>
+                <p class="eyebrow">Session record</p>
+                <h2>Day by day</h2>
+              </div>
+              <span id="score-sync-status" role="status">Loading…</span>
+            </div>
+            <div class="score-history" id="score-history">
+              <p class="score-history-empty">Your daily scores appear here after you play.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="game-library" aria-labelledby="games-title">
+          <div class="section-heading">
+            <p class="eyebrow">Memory shelf</p>
+            <h2 id="games-title">Choose a game</h2>
+          </div>
+          <div class="game-grid">
+            <a class="game-card card-words" href="#/game/words">
+              <span class="game-card-number">01</span>
+              <div class="word-sample" aria-hidden="true"><span>meadow</span><span>ribbon</span><span>comet</span></div>
+              <div>
+                <p>Vocabulary recall</p>
+                <h3>Word Fade</h3>
+                <span class="card-link">Enter game <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+            <a class="game-card card-number" href="#/game/numbers">
+              <span class="game-card-number">02</span>
+              <div class="number-sample" aria-hidden="true">6 8 2<br />1 4 9</div>
+              <div>
+                <p>Digit recall</p>
+                <h3>Catch the Number</h3>
+                <span class="card-link">Enter game <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+            <a class="game-card card-symbols" href="#/game/symbols">
+              <span class="game-card-number">03</span>
+              <div class="symbol-sample" aria-hidden="true"><span>○</span><span>△</span><span>◇</span><span>+</span></div>
+              <div>
+                <p>Pattern recall</p>
+                <h3>Sequence Stream</h3>
+                <span class="card-link">Enter game <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+            <a class="game-card card-listening" href="#/game/listening">
+              <span class="game-card-number">04</span>
+              <div class="listening-sample" aria-hidden="true">
+                <span class="sound-rings"><i></i><i></i><i></i></span>
+                <span>A—Z</span>
+              </div>
+              <div>
+                <p>Anomia word practice</p>
+                <h3>Hear &amp; Name</h3>
+                <span class="card-link">Enter game <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+            <a class="game-card card-spatial" href="#/game/spatial">
+              <span class="game-card-number">05</span>
+              <div class="spatial-sample" aria-hidden="true">
+                <span></span><span></span><span></span>
+                <span></span><span></span><span></span>
+                <span></span><span></span><span></span>
+              </div>
+              <div>
+                <p>Spatial orientation</p>
+                <h3>Grid Recall</h3>
+                <span class="card-link">Enter game <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+            <a class="game-card card-assamese" href="#/game/assamese">
+              <span class="game-card-number">06</span>
+              <div class="assamese-sample assamese-text" aria-hidden="true"><span>ঘৰ</span><span>tui</span><span>ꯂꯩ</span><span>ঘর</span></div>
+              <div>
+                <p>Assamese · Mizo · Manipuri · Bangla</p>
+                <h3>Regional Word Fade</h3>
+                <span class="card-link">Enter game <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+            <a class="game-card card-hindi" href="#/game/hindi">
+              <span class="game-card-number">07</span>
+              <div class="hindi-sample hindi-text" aria-hidden="true"><span>घर</span><span>पानी</span><span>फूल</span></div>
+              <div>
+                <p>Vocabulary recognition</p>
+                <h3>Word Fade · Hindi</h3>
+                <span class="card-link">Enter game <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+            <a class="game-card card-puzzle" href="#/game/puzzle">
+              <span class="game-card-number">08</span>
+              <div class="puzzle-sample" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div>
+                <p>Spatial puzzle patterns</p>
+                <h3>Photo Puzzle</h3>
+                <span class="card-link">Enter game <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <section class="task-manager" aria-labelledby="medication-title">
+          <div class="task-heading">
+            <p class="eyebrow">Tasks</p>
+            <h2 id="medication-title">Medication</h2>
+          </div>
+          <div class="task-content">
+            <form class="task-form" id="medication-form">
+              <input
+                id="medication-name"
+                type="text"
+                maxlength="80"
+                autocomplete="off"
+                placeholder="Medication"
+                aria-label="Medication name"
+                required
+              />
+              <input id="medication-time" type="time" aria-label="Medication time" required />
+              <button class="primary-button" id="add-medication" type="submit">Add</button>
+            </form>
+            <p class="task-status" id="medication-status" role="status"></p>
+            <ul class="task-list" id="medication-list" aria-label="Medication tasks"></ul>
+          </div>
+        </section>
+
+        <section class="companion-tools" aria-labelledby="companion-title">
+          <div class="companion-heading">
+            <p class="eyebrow">Companions</p>
+            <h2 id="companion-title">Daily Care</h2>
+          </div>
+          <div class="companion-actions">
+            <a
+              class="companion-card card-hydration"
+              href="https://hydration-coach.netlify.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open Hydration Coach (opens in new tab)"
+            >
+              <div class="companion-card-header">
+                <span class="companion-pill">Wellness</span>
+              </div>
+              <span class="companion-card-link">
+                <span>Open Hydration Coach</span>
+                <span aria-hidden="true">↗</span>
+              </span>
+            </a>
+
+            <a
+              class="companion-card card-rehab"
+              href="https://robo-rehab-v2.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open Rehab Exercises (opens in new tab)"
+            >
+              <div class="companion-card-header">
+                <span class="companion-pill">Physical Rehab</span>
+              </div>
+              <span class="companion-card-link">
+                <span>Open Rehab Exercises</span>
+                <span aria-hidden="true">↗</span>
+              </span>
+            </a>
+
+            <button
+              class="companion-card card-diet"
+              id="open-diet-planner"
+              type="button"
+              aria-haspopup="dialog"
+              aria-label="Open Diet Planner questionnaire"
+            >
+              <div class="companion-card-header">
+                <span class="companion-pill">Nutrition</span>
+              </div>
+              <span class="companion-card-link">
+                <span>Diet Planner</span>
+                <span aria-hidden="true">→</span>
+              </span>
+            </button>
+
+            <a
+              class="companion-card card-some"
+              id="open-some"
+              href="#/game/some"
+              aria-label="Open SOME practice"
+            >
+              <div class="companion-card-header">
+                <span class="companion-pill">Speech therapy</span>
+              </div>
+              <span class="companion-card-link">
+                <span>SOME</span>
+                <span aria-hidden="true">→</span>
+              </span>
+            </a>
+          </div>
+        </section>
+
+        <section class="step-counter" id="step-counter" aria-labelledby="step-title">
+          <header class="step-heading">
+            <div><p class="eyebrow">Neuro recovery · Step counter</p><h2 id="step-title">Every step, at your pace.</h2></div>
+            <span class="step-sync" id="step-sync" role="status">Loading saved progress…</span>
+          </header>
+          <nav class="step-tabs" aria-label="Step counter sections" role="tablist">
+            <button id="step-tab-today" role="tab" aria-selected="true" aria-controls="step-panel-today" type="button">Today</button>
+            <button id="step-tab-metrics" role="tab" aria-selected="false" aria-controls="step-panel-metrics" tabindex="-1" type="button">Metrics</button>
+            <button id="step-tab-history" role="tab" aria-selected="false" aria-controls="step-panel-history" tabindex="-1" type="button">History</button>
+            <button id="step-tab-settings" role="tab" aria-selected="false" aria-controls="step-panel-settings" tabindex="-1" type="button">Settings</button>
+          </nav>
+          <div class="step-active-walk" id="step-active-walk" hidden>
+            <span id="step-active-label">Walk in progress</span>
+            <button id="step-quick-pause" type="button">Pause &amp; rest</button>
+          </div>
+          <div class="step-panel" id="step-panel-today" role="tabpanel" aria-labelledby="step-tab-today">
+            <div class="step-today-grid">
+              <div class="step-progress-area">
+                <div class="step-ring" id="step-ring" role="progressbar" aria-label="Daily step goal" aria-valuemin="0" aria-valuemax="500" aria-valuenow="0">
+                  <div><strong id="step-total">0</strong><span>of <span id="step-goal-label">500</span> steps</span></div>
+                </div>
+                <p id="step-encouragement">A little movement. A moment to rest.</p>
+              </div>
+              <div class="step-controls">
+                <p class="step-label">Your daily target</p>
+                <div class="step-goals" role="group" aria-label="Daily step target">
+                  <button type="button" data-step-goal="500" aria-pressed="true">500</button>
+                  <button type="button" data-step-goal="1000" aria-pressed="false">1,000</button>
+                  <button type="button" data-step-goal="2000" aria-pressed="false">2,000</button>
+                  <button type="button" data-step-goal="5000" aria-pressed="false">5,000</button>
+                </div>
+                <form id="step-target-form" class="step-inline-form">
+                  <label for="step-custom-goal">Custom target</label>
+                  <input id="step-custom-goal" type="number" min="1" max="5000" step="1" inputmode="numeric" placeholder="1–5,000" required />
+                  <button type="submit">Set</button>
+                </form>
+                <p class="step-hint">Choose a goal agreed with your care team. Rest whenever you need.</p>
+                <div class="step-walk-actions">
+                  <button class="primary-button" id="step-start" type="button" disabled>Start walking</button>
+                  <button id="step-finish" type="button" disabled>Finish</button>
+                </div>
+                <p class="step-status" id="step-status" role="status">Loading your walking companion…</p>
+                <p class="step-hint" id="step-bout-status">Short walks with a rest reminder every 2 minutes.</p>
+              </div>
+            </div>
+            <dl class="step-quick-metrics">
+              <div><dt>Walking time</dt><dd id="step-time">0:00</dd></div>
+              <div><dt>Distance <span>(est.)</span></dt><dd id="step-distance">0 m</dd></div>
+              <div><dt>Cadence <span>(sensor)</span></dt><dd id="step-cadence">—</dd></div>
+            </dl>
+            <details class="step-manual">
+              <summary>Add steps from a walk or wearable</summary>
+              <form id="step-manual-form" class="step-form-grid">
+                <label>Steps<input id="step-manual-steps" type="number" min="1" max="100000" step="1" inputmode="numeric" required /></label>
+                <label>Minutes walked<input id="step-manual-minutes" type="number" min="0.1" max="1440" step="0.1" inputmode="decimal" required /></label>
+                <button type="submit" id="step-manual-add">Add walk</button>
+              </form>
+            </details>
+          </div>
+          <div class="step-panel" id="step-panel-metrics" role="tabpanel" aria-labelledby="step-tab-metrics" hidden>
+            <h3>Today’s walking patterns</h3>
+            <p class="step-hint">Phone estimates for your personal record. Slow or irregular steps and tremor can affect accuracy.</p>
+            <label class="step-metric-filter">Show walks with<select id="step-metric-support"><option value="all">All walking aids</option><option value="unassisted">Unassisted</option><option value="rolling-walker">Rolling walker</option><option value="quad-cane">Quad cane</option><option value="walking-stick">Walking stick</option><option value="caregiver">Caregiver support</option></select></label>
+            <dl class="step-metric-grid">
+              <div><dt>Cadence</dt><dd id="step-metric-cadence">—</dd><p>Detected steps per minute of walking.</p></div>
+              <div><dt>Walking speed <span>(est.)</span></dt><dd id="step-speed">—</dd><p>Based on your step length and detected cadence.</p></div>
+              <div><dt>Step timing variability</dt><dd id="step-variability">—</dd><p>Variation between detected step intervals.</p></div>
+              <div><dt>Alternating interval ratio</dt><dd id="step-ratio">—</dd><p>Odd/even timing estimate; cannot identify left/right foot asymmetry.</p></div>
+              <div><dt>Foot-drag observations</dt><dd id="step-scuffs">0</dd><p>Manually logged by you or a caregiver; not sensor-detected.</p></div>
+              <div><dt>Current walking aid</dt><dd id="step-support-label">Unassisted</dd><p>Set your next walk’s support in Settings.</p></div>
+            </dl>
+            <div class="step-observation">
+              <button id="step-log-scuff" type="button" disabled>Log foot drag / scuff</button>
+              <label for="step-effort">Current walk effort (0–10)</label>
+              <select id="step-effort" disabled><option value="">Not recorded</option><option value="0">0 · No effort</option><option value="1">1 · Very easy</option><option value="2">2 · Easy</option><option value="3">3 · Light</option><option value="4">4 · Moderate</option><option value="5">5 · Somewhat hard</option><option value="6">6 · Hard</option><option value="7">7 · Very hard</option><option value="8">8 · Very hard</option><option value="9">9 · Almost maximum</option><option value="10">10 · Maximum</option></select>
+            </div>
+            <p class="step-hint" id="step-metric-sample" role="status">Timing metrics appear after 10 detected walking intervals.</p>
+          </div>
+          <div class="step-panel" id="step-panel-history" role="tabpanel" aria-labelledby="step-tab-history" hidden>
+            <div class="step-history-heading"><h3>Your recent walks</h3><button id="step-export" type="button" disabled>Export CSV</button></div>
+            <div id="step-history"><p class="step-empty">Loading walks…</p></div>
+          </div>
+          <div class="step-panel" id="step-panel-settings" role="tabpanel" aria-labelledby="step-tab-settings" hidden>
+            <h3>Make room for your pace</h3>
+            <form id="step-settings-form" class="step-form-grid">
+              <label>Walking support<select id="step-support"><option value="unassisted">Unassisted</option><option value="rolling-walker">Rolling walker</option><option value="quad-cane">Quad cane</option><option value="walking-stick">Walking stick</option><option value="caregiver">Caregiver support</option></select></label>
+              <label>Rest reminder<select id="step-bout"><option value="1">Every 1 minute</option><option value="2" selected>Every 2 minutes</option><option value="3">Every 3 minutes</option><option value="5">Every 5 minutes</option></select></label>
+              <label>Step length (cm)<input id="step-length" type="number" min="10" max="150" step="1" value="50" required inputmode="numeric" /></label>
+              <button type="submit" id="step-settings-save">Save settings</button>
+            </form>
+            <label class="step-check"><input id="step-awake" type="checkbox" checked /> Keep screen awake during a walk, when supported</label>
+            <p id="step-awake-status" class="step-hint" role="status"></p>
+            <button id="step-retry" type="button">Retry sync</button>
+            <p id="step-background-status" class="step-hint" role="status">Checking background saving support…</p>
+          </div>
+        </section>
+
+        <section class="ai-helper" aria-labelledby="helper-title">
+          <div class="helper-copy">
+            <h2 id="helper-title">Ask a small question.<br /><em>Get a clear answer.</em></h2>
+            <p>Practical help in a few short sentences. No long paragraphs.</p>
+          </div>
+          <form class="helper-form" id="helper-form">
+            <label for="helper-question">What do you need help with?</label>
+            <textarea
+              id="helper-question"
+              name="question"
+              rows="4"
+              maxlength="1200"
+              placeholder="How can I stay focused while studying?"
+              required
+            ></textarea>
+            <div class="helper-actions">
+              <span><span id="question-count">0</span>/1200</span>
+              <div class="helper-actions-right">
+                <button
+                  class="ambient-toggle voice-toggle"
+                  id="voice-toggle"
+                  type="button"
+                  aria-label="Turn on read-aloud for answers"
+                  aria-pressed="false"
+                >
+                  <svg class="speaker-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 10v4h4l5 4V6L8 10H4Z"></path>
+                    <path class="sound-wave" d="M16 9.2c.8.7 1.2 1.6 1.2 2.8s-.4 2.1-1.2 2.8"></path>
+                    <path class="sound-wave" d="M18.5 6.8c1.4 1.4 2.1 3.1 2.1 5.2s-.7 3.8-2.1 5.2"></path>
+                    <path class="mute-slash" d="m16 9 5 6"></path>
+                  </svg>
+                  <span class="ambient-label">Read aloud</span>
+                </button>
+                <button class="primary-button" id="ask-helper" type="submit">Ask clearly</button>
+              </div>
+            </div>
+            <div class="helper-answer" id="helper-answer" role="status" aria-live="polite" hidden></div>
+          </form>
+        </section>
+      </div>
+
+      <div class="game-view" id="game-view" hidden>
+        <div class="game-window-bar">
+          <a class="back-button" href="#/" aria-label="Back to all games"><span aria-hidden="true">←</span> All games</a>
+          <span id="game-window-label">Memory game</span>
+        </div>
+        <section class="game-stage" aria-live="polite">
+        <article class="game-panel is-active" id="words-game" data-panel="words">
+          <div class="game-meta">
+            <div>
+              <p class="game-kicker">Vocabulary recall</p>
+              <h2>Word Fade</h2>
+            </div>
+            <div class="round-counter">
+              Round <span data-round="words">1</span>
+              <span class="difficulty-pill" data-difficulty="words">Level 1 · Settling</span>
+            </div>
+          </div>
+
+          <div class="playfield word-playfield">
+            <div class="instruction" id="words-instruction">Press start, then memorize every word.</div>
+            <div class="word-cloud" id="word-cloud" aria-label="Words to remember">
+              <span class="word-placeholder">ready when you are</span>
+            </div>
+            <div class="recall-area" id="word-recall" hidden>
+              <label for="word-input">Type the words you remember</label>
+              <div class="input-row">
+                <input
+                  id="word-input"
+                  type="text"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="one word at a time"
+                />
+                <button class="small-button" id="add-word" type="button">Add word</button>
+              </div>
+              <div class="answer-chips" id="word-answers" aria-label="Your recalled words"></div>
+            </div>
+          </div>
+
+          <div class="game-actions">
+            <button class="primary-button" id="start-words" type="button">Start word fade</button>
+            <button class="text-button" id="check-words" type="button" hidden>Check my words</button>
+          </div>
+          <div class="result-message" id="words-result" role="status"></div>
+        </article>
+
+        <article class="game-panel" id="numbers-game" data-panel="numbers" hidden>
+          <div class="game-meta">
+            <div>
+              <p class="game-kicker">Digit recall</p>
+              <h2>Catch the Number</h2>
+            </div>
+            <div class="round-counter">
+              Round <span data-round="numbers">1</span>
+              <span class="difficulty-pill" data-difficulty="numbers">Level 1 · Settling</span>
+            </div>
+          </div>
+
+          <div class="playfield number-playfield">
+            <div class="instruction" id="numbers-instruction">A number appears briefly. Catch it.</div>
+            <div class="number-display" id="number-display" aria-label="Number to remember">— — — — — —</div>
+            <div class="number-entry" id="number-entry" hidden>
+              <label for="number-input">Enter the digits</label>
+              <input
+                id="number-input"
+                type="text"
+                inputmode="numeric"
+                autocomplete="off"
+                maxlength="8"
+                pattern="[0-9]{4,8}"
+                placeholder="000000"
+              />
+            </div>
+          </div>
+
+          <div class="game-actions">
+            <button class="primary-button" id="start-numbers" type="button">Show me a number</button>
+            <button class="text-button" id="check-number" type="button" hidden>Check number</button>
+          </div>
+          <div class="result-message" id="numbers-result" role="status"></div>
+        </article>
+
+        <article class="game-panel" id="symbols-game" data-panel="symbols" hidden>
+          <div class="game-meta">
+            <div>
+              <p class="game-kicker">Pattern recall</p>
+              <h2>Sequence Stream</h2>
+            </div>
+            <div class="round-counter">
+              Round <span data-round="symbols">1</span>
+              <span class="difficulty-pill" data-difficulty="symbols">Level 1 · Settling</span>
+            </div>
+          </div>
+
+          <div class="playfield symbol-playfield">
+            <div class="instruction" id="symbols-instruction">Watch the stream of symbols, in order.</div>
+            <div class="symbol-stream" id="symbol-stream" aria-label="Symbol sequence">
+              <span>?</span><span>?</span><span>?</span><span>?</span>
+            </div>
+            <div class="symbol-recall" id="symbol-recall" hidden>
+              <p>Build the same symbol sequence</p>
+              <div class="symbol-answer" id="symbol-answer" aria-label="Your symbol sequence">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div class="symbol-keypad" id="symbol-keypad" aria-label="Symbol choices"></div>
+            </div>
+          </div>
+
+          <div class="game-actions">
+            <button class="primary-button" id="start-symbols" type="button">Start the stream</button>
+            <button class="text-button" id="clear-symbols" type="button" hidden>Clear answer</button>
+          </div>
+          <div class="result-message" id="symbols-result" role="status"></div>
+        </article>
+
+        <article class="game-panel listening-game" id="listening-game" data-panel="listening" hidden>
+          <div class="game-meta">
+            <div>
+              <p class="game-kicker">Anomia word practice</p>
+              <h2>Hear &amp; Name</h2>
+            </div>
+            <div class="round-counter">
+              <span id="listening-progress">A of Z</span>
+              <span class="difficulty-pill" data-difficulty="listening">Level 1 · Settling</span>
+            </div>
+          </div>
+
+          <div class="playfield listening-playfield">
+            <div class="instruction" id="listening-instruction">Listen to an everyday word, then type exactly what you hear.</div>
+            <div class="listening-prompt" id="listening-prompt">
+              <button class="audio-orb" id="play-word" type="button" aria-label="Hear the word again" disabled>
+                <span class="audio-orb-icon" aria-hidden="true">▶</span>
+                <span>Listen</span>
+              </button>
+                <p id="listening-status">Everyday words, one letter at a time.</p>
+            </div>
+            <div class="listening-entry" id="listening-entry" hidden>
+              <label for="listening-input">Type the word you heard</label>
+              <input
+                id="listening-input"
+                type="text"
+                autocomplete="off"
+                autocapitalize="none"
+                spellcheck="false"
+                placeholder="type the exact word"
+              />
+              <button class="slow-button" id="play-word-slow" type="button">Hear it slowly</button>
+            </div>
+          </div>
+
+          <div class="game-actions">
+              <button class="primary-button" id="start-listening" type="button">Start listening practice</button>
+            <button class="text-button" id="check-listening" type="button" hidden>Check spelling</button>
+          </div>
+          <div class="result-message" id="listening-result" role="status" aria-live="polite"></div>
+        </article>
+
+        <article class="game-panel" id="spatial-game" data-panel="spatial" hidden>
+          <div class="game-meta">
+            <div>
+              <p class="game-kicker">Spatial orientation</p>
+              <h2>Grid Recall</h2>
+            </div>
+            <div class="round-counter">
+              Round <span data-round="spatial">1</span>
+              <span class="difficulty-pill" data-difficulty="spatial">Level 1 · Settling</span>
+            </div>
+          </div>
+
+          <div class="playfield spatial-playfield">
+            <div class="instruction" id="spatial-instruction">A few tiles will light up. Remember where.</div>
+            <div class="spatial-grid" id="spatial-grid" aria-label="Memory grid"></div>
+          </div>
+
+          <div class="game-actions">
+            <button class="primary-button" id="start-spatial" type="button">Show me a pattern</button>
+            <button class="text-button" id="check-spatial" type="button" hidden>Check my tiles</button>
+          </div>
+          <div class="result-message" id="spatial-result" role="status"></div>
+        </article>
+
+        <article class="game-panel" id="assamese-game" data-panel="assamese" hidden>
+          <div class="game-meta">
+            <div>
+              <p class="game-kicker">Vocabulary recognition</p>
+              <h2>Word Fade &middot; <span id="regional-language-title">Assamese</span></h2>
+            </div>
+            <div class="round-counter">
+              Round <span data-round="assamese">1</span>
+              <span class="difficulty-pill" data-difficulty="assamese">Level 1 · Settling</span>
+            </div>
+          </div>
+
+          <div class="language-switcher" aria-label="Choose word language">
+            <span>Language</span>
+            <div class="language-options" id="regional-language-options">
+              <button type="button" data-language="assamese" aria-pressed="true">Assamese</button>
+              <button type="button" data-language="mizo" aria-pressed="false">Mizo</button>
+              <button type="button" data-language="manipuri" aria-pressed="false">Manipuri</button>
+              <button type="button" data-language="bangla" aria-pressed="false">Bangla</button>
+            </div>
+          </div>
+
+          <div class="playfield word-playfield">
+            <div class="instruction" id="assamese-instruction">Press start, then memorize the words.</div>
+            <div class="word-cloud assamese-text" id="assamese-cloud" aria-label="Words to remember">
+              <span class="word-placeholder">ready when you are</span>
+            </div>
+            <div class="recall-area" id="assamese-recall" hidden>
+              <p>Pick the four words you saw</p>
+              <div class="word-select-grid" id="assamese-grid" aria-label="Word choices"></div>
+            </div>
+          </div>
+
+          <div class="game-actions">
+            <button class="primary-button" id="start-assamese" type="button">Start word fade</button>
+            <button class="text-button" id="check-assamese" type="button" hidden>Check my words</button>
+            <button class="text-button" id="hear-assamese" type="button" hidden>Hear the words</button>
+          </div>
+          <div class="result-message" id="assamese-result" role="status"></div>
+        </article>
+
+        <article class="game-panel" id="hindi-game" data-panel="hindi" hidden>
+          <div class="game-meta">
+            <div>
+              <p class="game-kicker">Vocabulary recognition</p>
+              <h2>Word Fade &middot; Hindi</h2>
+            </div>
+            <div class="round-counter">
+              Round <span data-round="hindi">1</span>
+              <span class="difficulty-pill" data-difficulty="hindi">Level 1 · Settling</span>
+            </div>
+          </div>
+
+          <div class="playfield word-playfield">
+            <div class="instruction" id="hindi-instruction">Press start, then memorize the words.</div>
+            <div class="word-cloud hindi-text" id="hindi-cloud" aria-label="Words to remember">
+              <span class="word-placeholder">ready when you are</span>
+            </div>
+            <div class="recall-area" id="hindi-recall" hidden>
+              <p>Pick the four words you saw</p>
+              <div class="word-select-grid" id="hindi-grid" aria-label="Word choices"></div>
+            </div>
+          </div>
+
+          <div class="game-actions">
+            <button class="primary-button" id="start-hindi" type="button">Start word fade</button>
+            <button class="text-button" id="check-hindi" type="button" hidden>Check my words</button>
+            <button class="text-button" id="hear-hindi" type="button" hidden>Hear the words</button>
+          </div>
+          <div class="result-message" id="hindi-result" role="status"></div>
+        </article>
+
+        <article class="game-panel" id="puzzle-game" data-panel="puzzle" hidden>
+          <div class="game-meta">
+            <div>
+              <p class="game-kicker">Spatial puzzle patterns</p>
+              <h2>Photo Puzzle</h2>
+            </div>
+            <div class="round-counter">Round <span data-round="puzzle">1</span></div>
+          </div>
+
+          <div class="playfield puzzle-playfield">
+            <div class="instruction" id="puzzle-instruction">Upload a jpeg, jpg, or png photo of your own — a face, a place, a moment worth keeping.</div>
+            <div class="puzzle-upload" id="puzzle-upload-zone">
+              <input
+                id="puzzle-file"
+                type="file"
+                accept="image/jpeg,image/jpg,image/png"
+                aria-label="Upload a photo for the puzzle"
+              />
+              <label for="puzzle-file" class="puzzle-upload-label">
+                <span class="puzzle-upload-icon" aria-hidden="true">🧩</span>
+                <span>Choose a photo</span>
+                <span class="puzzle-upload-hint">jpeg · jpg · png</span>
+              </label>
+            </div>
+            <div class="puzzle-board-wrap" id="puzzle-board-wrap" hidden>
+              <div class="puzzle-board" id="puzzle-board" aria-label="Puzzle assembly area"></div>
+              <div class="puzzle-tray" id="puzzle-tray" aria-label="Puzzle pieces"></div>
+            </div>
+          </div>
+
+          <div class="game-actions">
+            <button class="text-button" id="check-puzzle" type="button" hidden>Check my puzzle</button>
+            <button class="text-button" id="new-puzzle" type="button" hidden>Pick another photo</button>
+          </div>
+          <div class="result-message" id="puzzle-result" role="status"></div>
+        </article>
+
+        <article class="game-panel some-panel" id="some-game" data-panel="some" hidden>
+          <div class="game-meta">
+            <div>
+              <p class="game-kicker">Speech oral motor exercise</p>
+              <h2>SOME</h2>
+            </div>
+            <div class="round-counter">Attempt <span data-round="some">1</span></div>
+          </div>
+
+          <ol class="some-level-track" id="some-level-track" aria-label="Training levels">
+            <li data-tier="0">Words</li>
+            <li data-tier="1">Phrases</li>
+            <li data-tier="2">Sentences</li>
+            <li data-tier="3">Daily life</li>
+          </ol>
+
+          <div class="some-language-row">
+            <label class="some-language-label" for="some-language">Practice language</label>
+            <select id="some-language" class="some-language-select">
+              <option value="hi-IN">Hindi</option>
+              <option value="bn-IN">Bangla</option>
+              <option value="ta-IN">Tamil</option>
+              <option value="te-IN">Telugu</option>
+              <option value="mr-IN">Marathi</option>
+              <option value="gu-IN">Gujarati</option>
+              <option value="kn-IN">Kannada</option>
+              <option value="ml-IN">Malayalam</option>
+              <option value="pa-IN">Punjabi</option>
+              <option value="od-IN">Odia</option>
+              <option value="en-IN">English (India)</option>
+            </select>
+            <span class="some-language-note">Powered by Sarvam Bulbul + Saaras</span>
+          </div>
+
+          <div class="playfield some-playfield">
+            <div class="instruction" id="some-instruction">Press play, listen carefully, then record yourself saying it back.</div>
+
+            <div class="some-target-card">
+              <p class="some-target-kicker" id="some-target-kicker">Word</p>
+              <p class="some-target-text hindi-text" id="some-target-text">…</p>
+              <p class="some-target-focus" id="some-target-focus"></p>
+            </div>
+
+            <div class="some-controls">
+              <button class="audio-orb" id="some-play" type="button" aria-label="Play the word or sentence">
+                <span class="audio-orb-icon" aria-hidden="true">▶</span>
+                <span>Play</span>
+              </button>
+              <button class="text-button" id="some-play-slow" type="button">Hear it slowly</button>
+              <button class="mic-orb" id="some-record" type="button" aria-label="Start recording your voice" aria-pressed="false" disabled>
+                <span class="mic-orb-icon" aria-hidden="true">●</span>
+                <span id="some-record-label">Record</span>
+              </button>
+            </div>
+            <p class="some-record-status" id="some-record-status" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="some-analysis" id="some-analysis" hidden>
+            <dl class="some-metrics-grid">
+              <div><dt>Pronunciation accuracy</dt><dd id="some-metric-accuracy">—</dd></div>
+              <div><dt>Speech rate</dt><dd id="some-metric-rate">—</dd></div>
+              <div><dt>Word gap (avg)</dt><dd id="some-metric-gap">—</dd></div>
+              <div><dt>Fumbling</dt><dd id="some-metric-fumble">—</dd></div>
+              <div><dt>Fluency</dt><dd id="some-metric-fluency">—</dd></div>
+              <div><dt>Speaking time</dt><dd id="some-metric-duration">—</dd></div>
+            </dl>
+            <p class="some-transcript-line">You said: <span id="some-metric-transcript">—</span></p>
+            <div class="some-word-review" id="some-word-review" aria-label="Word by word review"></div>
+            <p class="some-disclaimer">Practice feedback only — not a clinical diagnosis. A speech-language therapist should validate your exercises and scoring.</p>
+          </div>
+          <p class="some-adaptive-note" id="some-adaptive-note" hidden></p>
+
+          <div class="some-progress">
+            <p class="some-progress-label">Focus sounds from your recent practice</p>
+            <div class="some-focus-tags" id="some-focus-tags">
+              <span class="some-empty">Practice a little to see your focus sounds.</span>
+            </div>
+          </div>
+
+          <div class="game-actions">
+            <button class="primary-button" id="some-next" type="button">Next exercise</button>
+            <button class="text-button" id="some-repeat" type="button" hidden>Try this one again</button>
+          </div>
+          <div class="result-message" id="some-result" role="status" aria-live="polite"></div>
+        </article>
+        </section>
+      </div>
+    </main>
+
+    <footer id="site-footer">
+      <div class="footer-copy">
+        <p>Memory is less like a vault, more like a tide.</p>
+        <p class="footer-credit">Crafted with <span role="img" aria-label="love">❤️</span> by team SARVAM</p>
+      </div>
+      <div class="footer-actions">
+        <button id="reset-session" type="button">Reset game rounds</button>
+      </div>
+    </footer>
+
+    <div class="diet-modal" id="diet-modal" role="dialog" aria-modal="true" aria-labelledby="diet-modal-title" hidden>
+      <div class="diet-modal-backdrop" id="diet-modal-backdrop"></div>
+      <div class="diet-modal-panel" role="document">
+        <div class="diet-modal-header">
+          <div>
+            <p class="eyebrow" id="diet-eyebrow">Nutrition companion</p>
+            <h2 id="diet-modal-title">Diet Planner</h2>
+          </div>
+          <div class="diet-header-tools">
+            <div class="diet-lang-toggle" role="group" aria-label="Diet language">
+              <button type="button" id="diet-lang-en" class="is-on" aria-pressed="true">English</button>
+              <button type="button" id="diet-lang-as" aria-pressed="false">অসমীয়া</button>
+            </div>
+            <button class="diet-close" id="diet-close" type="button" aria-label="Close diet planner">×</button>
+          </div>
+        </div>
+
+        <div class="diet-modal-body">
+          <div class="diet-quiz" id="diet-quiz">
+            <div class="diet-quiz-toolbar">
+              <p class="diet-quiz-intro" id="diet-quiz-intro">
+                Answer 7 quick questions and we will build a weekly North East Indian diet chart around your needs.
+                Everything suggested uses food easily found in the region.
+              </p>
+              <button class="ambient-toggle diet-listen diet-quiz-speak" id="diet-quiz-speak" type="button" aria-pressed="false">
+                <svg class="speaker-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 10v4h4l5 4V6L8 10H4Z"></path>
+                  <path class="sound-wave" d="M16 9.2c.8.7 1.2 1.6 1.2 2.8s-.4 2.1-1.2 2.8"></path>
+                  <path class="sound-wave" d="M18.5 6.8c1.4 1.4 2.1 3.1 2.1 5.2s-.7 3.8-2.1 5.2"></path>
+                  <path class="mute-slash" d="m16 9 5 6"></path>
+                </svg>
+                <span class="ambient-label" id="diet-quiz-speak-label">Hear question</span>
+              </button>
+            </div>
+            <div class="diet-progress" aria-hidden="true">
+              <span id="diet-progress-fill"></span>
+            </div>
+            <p class="diet-progress-label" id="diet-progress-label">Question 1 of 7</p>
+            <div class="diet-question" id="diet-question-box" aria-live="polite"></div>
+          </div>
+
+          <div class="diet-plan" id="diet-plan" hidden>
+            <div class="diet-plan-actions">
+              <button class="primary-button" id="diet-download" type="button">Download chart (PDF)</button>
+              <button class="ambient-toggle diet-listen" id="diet-listen" type="button" aria-pressed="false">
+                <svg class="speaker-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 10v4h4l5 4V6L8 10H4Z"></path>
+                  <path class="sound-wave" d="M16 9.2c.8.7 1.2 1.6 1.2 2.8s-.4 2.1-1.2 2.8"></path>
+                  <path class="sound-wave" d="M18.5 6.8c1.4 1.4 2.1 3.1 2.1 5.2s-.7 3.8-2.1 5.2"></path>
+                  <path class="mute-slash" d="m16 9 5 6"></path>
+                </svg>
+                <span class="ambient-label" id="diet-listen-label">Listen · Indian voice</span>
+              </button>
+              <button class="text-button" id="diet-restart" type="button">Start over</button>
+            </div>
+            <div class="diet-plan-output" id="diet-plan-output"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="vendor/jspdf.umd.min.js" defer></script>
+    <script src="app.js" defer></script>
+    <script type="module" src="steps.js"></script>
+  </body>
+</html>

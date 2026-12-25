@@ -1,0 +1,20 @@
+{
+  "name": "drift-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A compact memory arcade with concise AI help.",
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.0.0",
+    "@netlify/blobs": "^11.0.2",
+    "@netlify/functions": "latest",
+    "openai": "latest",
+    "zod": "^4.5.4"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "test:steps": "node --test tests/steps.test.mjs"
+  }
+}

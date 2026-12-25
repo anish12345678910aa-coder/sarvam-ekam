@@ -1,0 +1,19 @@
+{
+  "name": "drift-lab",
+  "title": "Drift Lab Cognitive Arcade",
+  "description": "Public, read-only context and planning tools for Drift Lab's cognitive practice exercises.",
+  "transport": {
+    "type": "streamable-http",
+    "url": "/mcp"
+  },
+  "capabilities": {
+    "resources": [
+      "cognitive-rehab://app/overview",
+      "cognitive-rehab://games/catalog",
+      "cognitive-rehab://safety/guidance"
+    ],
+    "tools": ["list_exercises", "recommend_session"],
+    "prompts": ["plan_cognitive_session"]
+  },
+  "privacy": "The MCP server is stateless and does not expose personal medication tasks or browser session data."
+}
