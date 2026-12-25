@@ -6,7 +6,7 @@ weather adaptive hydration coach,
 Personalised Diet planner, 
 fine tuned AI gateway,
 Personalised step counter with metrics 
-and SOME (Sarvam Oral Motor Excercises) module integrated within it
+and SOME (Sarvam Oral Motor Excercises) module integrated within it.
 
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/69e757ea-c889-48eb-a1e4-f2cc41285b6d" />
 
