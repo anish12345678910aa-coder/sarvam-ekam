@@ -52,9 +52,9 @@
 
 ## 🗣️ SOME Module
 
-**Sarvam Oral Motor Exercises**, powered by:
+**Sarvam Ekam Oral Motor Exercises**, powered by:
 
-| Model | 
+| SARVAM AI | 
 |:--|
 | 🔊 **Bulbul v4 Flash** |
 | 🎙️ **Saaras** |
