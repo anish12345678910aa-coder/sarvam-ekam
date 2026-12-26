@@ -322,7 +322,7 @@ h1 em {
 
 .card-words {
   grid-row: span 2;
-  min-height: 556px;
+  min-height: 555px;
   border-radius: 4px 38px 4px 4px;
   background: var(--card);
 }
@@ -375,7 +375,7 @@ h1 em {
 .puzzle-sample span {
   aspect-ratio: 1;
   border: 1px solid rgba(36, 48, 43, 0.4);
-  border-radius: 6px;
+  border-radius: 5px;
 }
 
 .puzzle-sample span:nth-child(3),
@@ -459,7 +459,7 @@ h1 em {
   align-items: center;
   padding-bottom: 5px;
   border-bottom: 1px solid currentColor;
-  font-size: 0.76rem;
+  font-size: 0.75rem;
 }
 
 .word-sample {
@@ -1388,7 +1388,7 @@ h2 {
   border-radius: 999px;
   background: rgba(66, 102, 83, 0.12);
   color: var(--moss);
-  font-size: 0.62rem;
+  font-size: 0.61rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
