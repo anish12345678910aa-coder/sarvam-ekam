@@ -13,7 +13,7 @@ api_key = os.environ.get("SARVAM_API_KEY")
 if not api_key:
     raise SystemExit("SARVAM_API_KEY is empty. Paste your key into .env first.")
 
-client = SarvamAI(api_subscription_key=api_key, headers={"Authorization": f"Bearer {api_key}"})
+client = SarvamAI(api_subscription_key=api_key)
 
 response = client.chat.completions(
     messages=[{"role": "user", "content": "Say hello in one sentence."}],

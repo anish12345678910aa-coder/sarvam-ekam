@@ -1,0 +1,343 @@
+.companion-card.card-vyasya {
+  border-radius: 28px 4px 4px 28px;
+  background: rgba(227, 184, 94, 0.16);
+}
+
+.vyasya-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.vyasya-tabs button {
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink-soft);
+  cursor: pointer;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+}
+
+.vyasya-tabs button[aria-selected="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fffaf0;
+}
+
+.vyasya-pane {
+  margin-top: 18px;
+}
+
+.vyasya-transcript {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 46vh;
+  min-height: 220px;
+  overflow-y: auto;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 18px 18px 4px 4px;
+  background: var(--card);
+}
+
+.vyasya-bubble {
+  max-width: 82%;
+  padding: 12px 16px;
+  border-radius: 16px;
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+
+.vyasya-bubble p {
+  margin: 6px 0 0;
+}
+
+.vyasya-bubble.is-assistant {
+  align-self: flex-start;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.vyasya-bubble.is-user {
+  align-self: flex-end;
+  border: 1px solid rgba(66, 102, 83, 0.4);
+  background: rgba(66, 102, 83, 0.14);
+}
+
+.vyasya-bubble-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.vyasya-bubble.is-user .vyasya-bubble-label {
+  color: var(--moss);
+}
+
+.vyasya-crisis {
+  margin-top: 14px;
+  padding: 14px 18px;
+  border: 2px solid var(--coral);
+  border-radius: 14px;
+  background: rgba(198, 103, 79, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--ink);
+}
+
+.vyasya-crisis-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.vyasya-crisis-actions a {
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--coral);
+  color: #fffaf0;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.vyasya-crisis-actions a:hover {
+  filter: brightness(1.08);
+}
+
+.vyasya-composer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.vyasya-composer .mic-orb {
+  width: 74px;
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.vyasya-composer .mic-orb-icon {
+  margin-bottom: 2px;
+  font-size: 1.1rem;
+}
+
+.vyasya-composer input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.vyasya-composer input:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
+}
+
+.vyasya-status {
+  min-height: 1.4em;
+  margin: 10px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.vyasya-games {
+  margin-top: 18px;
+}
+
+.vyasya-game-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.vyasya-game-chips a {
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.vyasya-game-chips a:hover {
+  border-color: var(--ink);
+  background: rgba(227, 184, 94, 0.22);
+}
+
+.vyasya-notes-intro {
+  margin: 0 0 14px;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.vyasya-notes-form {
+  display: grid;
+  grid-template-columns: 170px 1fr 1.6fr auto;
+  gap: 10px;
+  align-items: end;
+}
+
+.vyasya-notes-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.vyasya-notes-form input,
+.vyasya-notes-form select {
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 0.95rem;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.vyasya-gate {
+  margin-bottom: 14px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(227, 184, 94, 0.14);
+}
+
+.vyasya-gate-title {
+  margin: 0 0 10px;
+  font-weight: 700;
+}
+
+.vyasya-gate-form {
+  display: flex;
+  gap: 10px;
+}
+
+.vyasya-gate-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.vyasya-patient-badge {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--moss);
+}
+
+.vyasya-notes-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vyasya-note-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+}
+
+.vyasya-note-pill {
+  flex-shrink: 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(227, 184, 94, 0.24);
+  color: var(--ink);
+}
+
+.vyasya-note-pill.is-doctor {
+  background: rgba(66, 102, 83, 0.18);
+}
+
+.vyasya-note-pill.is-medication {
+  background: rgba(198, 103, 79, 0.16);
+}
+
+.vyasya-note-pill.is-note {
+  background: var(--paper-deep);
+}
+
+.vyasya-note-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.vyasya-note-text span {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+
+.vyasya-note-delete {
+  flex-shrink: 0;
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--coral);
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.vyasya-note-delete:hover {
+  border-color: var(--coral);
+}
+
+.vyasya-note-empty {
+  padding: 14px;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .vyasya-composer {
+    flex-wrap: wrap;
+  }
+
+  .vyasya-notes-form {
+    grid-template-columns: 1fr;
+  }
+
+  .vyasya-note-item {
+    flex-wrap: wrap;
+  }
+}

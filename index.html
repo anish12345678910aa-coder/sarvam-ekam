@@ -22,6 +22,7 @@
     />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="steps.css" />
+    <link rel="stylesheet" href="vyasya.css" />
   </head>
   <body>
     <div class="grain" aria-hidden="true"></div>
@@ -30,6 +31,7 @@
         <img src="assets/sarvam-logo.png" alt="SARVAM" />
       </a>
       <div class="header-actions">
+        <a class="caregiver-link" href="/caregiver.html">Caregiver login</a>
         <button
           class="ambient-toggle"
           id="ambient-toggle"
@@ -269,6 +271,21 @@
               </div>
               <span class="companion-card-link">
                 <span>SOME</span>
+                <span aria-hidden="true">→</span>
+              </span>
+            </a>
+
+            <a
+              class="companion-card card-vyasya"
+              id="open-vyasya"
+              href="#/game/vyasya"
+              aria-label="Open VYASYA talking companion"
+            >
+              <div class="companion-card-header">
+                <span class="companion-pill">Talking companion</span>
+              </div>
+              <span class="companion-card-link">
+                <span>VYASYA</span>
                 <span aria-hidden="true">→</span>
               </span>
             </a>
@@ -788,6 +805,117 @@
           </div>
           <div class="result-message" id="some-result" role="status" aria-live="polite"></div>
         </article>
+
+        <article class="game-panel vyasya-panel" id="vyasya-game" data-panel="vyasya" hidden>
+          <div class="game-meta">
+            <div>
+              <p class="game-kicker">Talking companion · post-rehab care</p>
+              <h2>VYASYA</h2>
+            </div>
+            <div class="vyasya-tabs" role="tablist" aria-label="VYASYA sections">
+              <button id="vyasya-tab-chat" role="tab" aria-selected="true" aria-controls="vyasya-pane-chat" type="button">Talk</button>
+              <button id="vyasya-tab-notes" role="tab" aria-selected="false" aria-controls="vyasya-pane-notes" tabindex="-1" type="button">Caregiver notes</button>
+            </div>
+          </div>
+
+          <div class="some-language-row">
+            <label class="some-language-label" for="vyasya-language">Talk in</label>
+            <select id="vyasya-language" class="some-language-select">
+              <option value="en-IN">English (India)</option>
+              <option value="hi-IN">Hindi</option>
+              <option value="bn-IN">Bangla</option>
+              <option value="ta-IN">Tamil</option>
+              <option value="te-IN">Telugu</option>
+              <option value="mr-IN">Marathi</option>
+              <option value="gu-IN">Gujarati</option>
+              <option value="kn-IN">Kannada</option>
+              <option value="ml-IN">Malayalam</option>
+              <option value="pa-IN">Punjabi</option>
+              <option value="od-IN">Odia</option>
+            </select>
+            <span class="some-language-note">Powered by Sarvam Saaras + 105B + Bulbul</span>
+          </div>
+
+          <div class="vyasya-pane" id="vyasya-pane-chat" role="tabpanel" aria-labelledby="vyasya-tab-chat">
+            <div class="vyasya-gate" id="vyasya-gate">
+              <p class="vyasya-gate-title">Who is talking to VYASYA today?</p>
+              <form class="vyasya-gate-form" id="vyasya-gate-form">
+                <input
+                  id="vyasya-gate-name"
+                  type="text"
+                  maxlength="24"
+                  autocomplete="off"
+                  placeholder="Your name, e.g. amma"
+                  aria-label="Your patient name"
+                  required
+                />
+                <button class="primary-button" id="vyasya-gate-start" type="submit">Start</button>
+              </form>
+              <p class="vyasya-status" id="vyasya-gate-status" role="status" aria-live="polite"></p>
+            </div>
+            <p class="vyasya-patient-badge" id="vyasya-patient-badge" hidden></p>
+            <div class="vyasya-transcript" id="vyasya-transcript" aria-live="polite" aria-label="Conversation with VYASYA"></div>
+
+            <div class="vyasya-crisis" id="vyasya-crisis" role="alert" hidden>
+              <strong>This sounds urgent.</strong>
+              <span>Please call your doctor or helpline now.</span>
+              <div class="vyasya-crisis-actions">
+                <a href="tel:112">Call 112</a>
+                <a href="tel:108">Ambulance 108</a>
+              </div>
+            </div>
+
+            <form class="vyasya-composer" id="vyasya-form">
+              <button class="mic-orb" id="vyasya-mic" type="button" aria-label="Hold a conversation by voice" aria-pressed="false">
+                <span class="mic-orb-icon" aria-hidden="true">●</span>
+                <span id="vyasya-mic-label">Speak</span>
+              </button>
+              <input
+                id="vyasya-input"
+                type="text"
+                maxlength="1200"
+                autocomplete="off"
+                placeholder="Tell VYASYA how you feel today"
+                aria-label="Message to VYASYA"
+              />
+              <button class="primary-button" id="vyasya-send" type="submit">Send</button>
+            </form>
+            <p class="vyasya-status" id="vyasya-status" role="status" aria-live="polite"></p>
+            <div class="vyasya-games">
+              <p class="some-progress-label">If you feel like a little play</p>
+              <div class="vyasya-game-chips">
+                <a href="#/game/words">Word Fade</a>
+                <a href="#/game/numbers">Catch the Number</a>
+                <a href="#/game/symbols">Sequence Stream</a>
+                <a href="#/game/listening">Hear &amp; Name</a>
+                <a href="#/game/spatial">Grid Recall</a>
+                <a href="#/game/puzzle">Photo Puzzle</a>
+                <a href="#/game/some">SOME</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="vyasya-pane" id="vyasya-pane-notes" role="tabpanel" aria-labelledby="vyasya-tab-notes" hidden>
+            <p class="vyasya-notes-intro">Caregivers: save family contacts, doctor schedules and medicine slots here. VYASYA remembers them and shares them when the patient asks.</p>
+            <form class="vyasya-notes-form" id="vyasya-notes-form">
+              <label>Type
+                <select id="vyasya-note-kind">
+                  <option value="contact">Family contact</option>
+                  <option value="doctor">Doctor &amp; schedule</option>
+                  <option value="medication">Medication slot</option>
+                  <option value="note">Care note</option>
+                </select>
+              </label>
+              <label>Label<input id="vyasya-note-title" type="text" maxlength="80" autocomplete="off" placeholder="e.g. Dr. Rao, Monday 10am" required /></label>
+              <label>Details<input id="vyasya-note-detail" type="text" maxlength="500" autocomplete="off" placeholder="e.g. 98xxx xxxxx · neurologist · medicine after breakfast" /></label>
+              <button class="primary-button" id="vyasya-note-add" type="submit">Save note</button>
+            </form>
+            <p class="vyasya-status" id="vyasya-notes-status" role="status" aria-live="polite"></p>
+            <ul class="vyasya-notes-list" id="vyasya-notes-list" aria-label="Saved caregiver notes"></ul>
+          </div>
+
+          <div class="result-message" id="vyasya-result" role="status" aria-live="polite"></div>
+        </article>
         </section>
       </div>
     </main>
@@ -866,5 +994,6 @@
     <script src="vendor/jspdf.umd.min.js" defer></script>
     <script src="app.js" defer></script>
     <script type="module" src="steps.js"></script>
+    <script src="vyasya.js" defer></script>
   </body>
 </html>

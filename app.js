@@ -92,6 +92,7 @@ const gameLabels = {
   hindi: "Word Fade · Hindi",
   puzzle: "Photo Puzzle",
   some: "SOME",
+  vyasya: "VYASYA",
 };
 const PUZZLE_COLS = 5;
 const PUZZLE_ROWS = 2;
@@ -797,7 +798,7 @@ function setRegionalLanguage(language) {
 function showRoute() {
   clearTimers();
   const route = window.location.hash.replace(/^#\/?/, "");
-  const [, game] = route.match(/^game\/(words|numbers|symbols|listening|spatial|assamese|hindi|puzzle|some)$/) || [];
+  const [, game] = route.match(/^game\/(words|numbers|symbols|listening|spatial|assamese|hindi|puzzle|some|vyasya)$/) || [];
   const isGameRoute = Boolean(game);
 
   byId("home-view").hidden = isGameRoute;
